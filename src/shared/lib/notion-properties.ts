@@ -59,14 +59,22 @@ export const getFileUrl = (page: NotionPage, propName: string): string | null =>
   return file.type === 'external' ? file.external.url : file.file.url;
 };
 
+export interface ImageSource {
+  /** Stable across queries; changes when the image is replaced. */
+  cacheKey: string;
+  /** Possibly a presigned URL that expires. */
+  downloadUrl: string;
+}
+
 export const imageSourceMap = (
   pages: NotionPage[],
   propName: string,
-): Map<string, string> => {
-  const map = new Map<string, string>();
+): Map<string, ImageSource> => {
+  const map = new Map<string, ImageSource>();
   for (const page of pages) {
-    const url = getFileUrl(page, propName);
-    if (url) map.set(page.id, url);
+    const downloadUrl = getFileUrl(page, propName);
+    const cacheKey = getStableImageUrl(page, propName);
+    if (downloadUrl && cacheKey) map.set(page.id, { cacheKey, downloadUrl });
   }
   return map;
 };
