@@ -1,4 +1,5 @@
 import Button from '@/shared/components/ui/Button';
+import SplineCubes from './SplineCubes';
 
 export default function Hero() {
   return (
@@ -35,9 +36,10 @@ export default function Hero() {
 
       {/* Ambient Glows moved INSIDE the text container for perfect alignment */}
       <div className="relative z-10 flex w-full flex-col justify-center py-8 md:w-[60%]">
-        <div className="animate-glow pointer-events-none absolute top-[-20px] left-[10px] -z-10 h-[250px] w-[250px] rounded-full bg-accent/30 blur-[90px] md:top-[-60px] md:left-[-40px] md:h-[450px] md:w-[450px]"></div>
+        {/* glow-orb = radial gradient sized to the old blur's spread (size + 4σ), no filter: blur() */}
+        <div className="animate-glow pointer-events-none absolute top-[-20px] left-[10px] -z-10 -m-[180px] h-[610px] w-[610px] glow-orb [--glow:rgb(75_111_254/0.19)] md:top-[-60px] md:left-[-40px] md:h-[810px] md:w-[810px] md:[--glow:rgb(75_111_254/0.29)]"></div>
         <div
-          className="animate-glow pointer-events-none absolute top-[20px] left-[50px] -z-10 hidden h-[300px] w-[300px] rounded-full bg-indigo-500/20 blur-[100px] md:top-[80px] md:left-[100px] md:block md:h-[400px] md:w-[400px]"
+          className="animate-glow pointer-events-none absolute top-[20px] left-[50px] -z-10 -m-[200px] hidden glow-orb [--glow:rgb(97_95_255/0.17)] md:top-[80px] md:left-[100px] md:block md:h-[800px] md:w-[800px]"
           style={{ animationDelay: '-5s' }}
         ></div>
 
@@ -66,32 +68,8 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute top-1/2 right-[-14rem] z-0 mt-[1rem] hidden -translate-y-1/2 md:flex">
-        <div
-          style={{
-            width: '600px',
-            height: '450px',
-            position: 'relative',
-            overflow: 'hidden',
-          }}
-        >
-          <iframe
-            src="https://my.spline.design/cubic-b604e5d1abc60b01e8ef13aa8b67f44b"
-            frameBorder="0"
-            style={{
-              width: '600px',
-              height: '520px',
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              overflow: 'hidden',
-              background: 'transparent',
-              pointerEvents: 'auto',
-            }}
-            title="PMDS Cubes 3D"
-          ></iframe>
-        </div>
-      </div>
+      {/* Desktop only: mounted client-side so phones never download/run Spline */}
+      <SplineCubes />
     </section>
   );
 }

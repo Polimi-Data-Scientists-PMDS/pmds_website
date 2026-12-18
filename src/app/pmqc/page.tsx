@@ -39,7 +39,8 @@ export default async function PMQCPage() {
   return (
     <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1100px] flex-col px-6 pt-4 pb-16 md:pt-8">
       {/* Top Ambient Glow Overlays */}
-      <div className="pointer-events-none absolute top-[2%] left-1/2 -z-10 h-[400px] w-[85vw] max-w-[850px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-cyan-500/10 via-[#1109FF]/15 to-indigo-500/10 blur-[140px]" />
+      {/* glow-orb: radial gradient instead of a 140px filter blur (very slow on iOS Safari) */}
+      <div className="pointer-events-none absolute top-[2%] left-1/2 -z-10 -mt-[280px] h-[960px] w-[calc(85vw+560px)] max-w-[1410px] -translate-x-1/2 glow-orb [--glow:rgb(30_110_240/0.1)]" />
 
       {/* Reactive 3D Quantum Canvas smoothly reacting to page scroll (Desktop Only) */}
       <QuantumVisualizer />
@@ -68,9 +69,9 @@ export default async function PMQCPage() {
       <section className="relative z-10 mt-4 mb-16 flex w-full flex-col items-center justify-between gap-12 sm:mb-24 md:mt-8 lg:flex-row">
         <div className="relative z-10 flex w-full flex-col text-left lg:w-[54%]">
           {/* Spotlight ombre colorate (solo mobile/tablet: su desktop c'è la Quantum Sphere e zero cropping) */}
-          <div className="pmqc-animate-glow pointer-events-none absolute top-[-10px] left-[0px] -z-10 h-[220px] w-[220px] rounded-full bg-cyan-500/20 blur-[80px] sm:h-[320px] sm:w-[320px] lg:hidden" />
+          <div className="pmqc-animate-glow pointer-events-none absolute top-[-10px] left-[0px] -z-10 -m-[160px] h-[540px] w-[540px] glow-orb [--glow:rgb(0_184_219/0.12)] sm:h-[640px] sm:w-[640px] sm:[--glow:rgb(0_184_219/0.17)] lg:hidden" />
           <div
-            className="pmqc-animate-glow pointer-events-none absolute top-[40px] left-[30px] -z-10 h-[200px] w-[200px] rounded-full bg-[#1109FF]/15 blur-[85px] sm:h-[280px] sm:w-[280px] lg:hidden"
+            className="pmqc-animate-glow pointer-events-none absolute top-[40px] left-[30px] -z-10 -m-[170px] h-[540px] w-[540px] glow-orb [--glow:rgb(17_9_255/0.075)] sm:h-[620px] sm:w-[620px] sm:[--glow:rgb(17_9_255/0.11)] lg:hidden"
             style={{ animationDelay: '-5s' }}
           />
 

@@ -82,6 +82,34 @@
   }
 }
 
+/*
+ * Soft ambient glow without `filter: blur()`.
+ * A radial gradient with a gaussian-like falloff looks the same as a heavily
+ * blurred circle, but WebKit (iOS Safari) can move/scale it on the compositor
+ * instead of re-rasterizing a 80-140px blur on every animation frame, which
+ * also forced every backdrop-blur above it (header, buttons) to recompute.
+ * Set the peak colour with `[--glow:...]`.
+ */
+@utility glow-orb {
+  border-radius: 9999px;
+  background: radial-gradient(
+    closest-side,
+    var(--glow) 0%,
+    color-mix(in srgb, var(--glow) 78%, transparent) 25%,
+    color-mix(in srgb, var(--glow) 38%, transparent) 50%,
+    color-mix(in srgb, var(--glow) 11%, transparent) 75%,
+    transparent 100%
+  );
+  will-change: transform;
+}
+
+/* Freeze moving glows while the mobile menu is open: its backdrop-blur would
+   otherwise be recomputed on every frame of the glow animation. */
+body:has([aria-label='Toggle navigation menu'][aria-expanded='true'])
+  .glow-orb {
+  animation-play-state: paused;
+}
+
 @utility pmqc-glow-cyan {
   box-shadow: 0 0 25px var(--pmqc-cyan-glow);
 }
