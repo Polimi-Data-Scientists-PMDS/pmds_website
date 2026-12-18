@@ -8,7 +8,8 @@ export const buttonVariants = tv({
       primary:
         'bg-accent font-bold text-foreground shadow-[0_0_20px_--alpha(var(--color-accent)/30%)] hover:bg-accent-secondary hover:shadow-[0_0_30px_--alpha(var(--color-accent)/50%)]',
       secondary:
-        'border border-white/10 bg-white/5 font-semibold text-foreground backdrop-blur-md hover:bg-white/10',
+        // backdrop-blur only from md: on iOS Safari it is recomputed every frame over the animated hero glows
+        'border border-white/10 bg-white/5 font-semibold text-foreground hover:bg-white/10 md:backdrop-blur-md',
       inverted:
         'bg-foreground font-bold text-background shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:bg-foreground/90',
       cyan: 'bg-linear-to-r from-cyan-400 to-blue-500 font-extrabold text-black shadow-[0_0_25px_rgba(6,182,212,0.35)] hover:from-cyan-300 hover:to-blue-400 hover:shadow-[0_0_35px_rgba(6,182,212,0.55)]',

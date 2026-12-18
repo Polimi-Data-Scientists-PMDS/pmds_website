@@ -78,7 +78,7 @@ export default async function PMQCPage() {
           {/* Badge sopra il titolo */}
           <a
             href="#quantum-month"
-            className="group mb-4 inline-flex w-fit cursor-pointer items-center gap-2.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 py-1.5 pr-2 pl-3.5 text-xs font-semibold tracking-wide text-cyan-300 shadow-[0_0_20px_rgba(6,182,212,0.15)] backdrop-blur-md transition-all duration-300 hover:border-cyan-400/60 hover:bg-cyan-500/20 hover:shadow-[0_0_25px_rgba(6,182,212,0.3)] sm:mb-5"
+            className="group mb-4 inline-flex w-fit cursor-pointer items-center gap-2.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 py-1.5 pr-2 pl-3.5 text-xs font-semibold tracking-wide text-cyan-300 shadow-[0_0_20px_rgba(6,182,212,0.15)] transition-all duration-300 hover:border-cyan-400/60 hover:bg-cyan-500/20 hover:shadow-[0_0_25px_rgba(6,182,212,0.3)] sm:mb-5 md:backdrop-blur-md"
           >
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400" />
             <span>November &amp; December are Quantum Month</span>

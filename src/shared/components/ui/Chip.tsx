@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 import { tv, type VariantProps } from 'tailwind-variants';
 
 export const chipVariants = tv({
-  base: 'inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold tracking-wider uppercase backdrop-blur-md [&_svg]:size-3 [&_svg]:shrink-0',
+  base: 'inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold tracking-wider uppercase md:backdrop-blur-md [&_svg]:size-3 [&_svg]:shrink-0',
   variants: {
     color: {
       muted: 'border-white/10 bg-black/50 text-muted color-muted',

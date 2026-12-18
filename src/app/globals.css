@@ -100,7 +100,6 @@
     color-mix(in srgb, var(--glow) 11%, transparent) 75%,
     transparent 100%
   );
-  will-change: transform;
 }
 
 /* Freeze moving glows while the mobile menu is open: its backdrop-blur would

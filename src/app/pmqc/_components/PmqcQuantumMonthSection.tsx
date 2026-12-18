@@ -26,7 +26,7 @@ export default function PmqcQuantumMonthSection() {
       className="relative z-10 mx-auto mt-8 mb-24 w-full max-w-[1100px] scroll-mt-28 sm:mt-16"
     >
       {/* Ambient background glow for Quantum Month */}
-      <div className="pointer-events-none absolute -top-10 left-1/4 -z-10 h-[300px] w-[400px] rounded-full bg-gradient-to-tr from-cyan-500/10 via-blue-500/10 to-indigo-500/10 blur-[110px]" />
+      <div className="pointer-events-none absolute -top-10 left-1/4 -z-10 -m-[220px] h-[740px] w-[840px] glow-orb [--glow:rgb(40_130_240/0.06)]" />
 
       {/* Header */}
       <div className="mb-10 text-left sm:mb-14">
@@ -53,7 +53,7 @@ export default function PmqcQuantumMonthSection() {
       >
         {/* Card 1: Quantum Error Correction Course */}
         <div className="group relative z-10 flex flex-col justify-between overflow-hidden rounded-3xl pmqc-card p-7 transition-all duration-300 hover:border-cyan-500/40 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] sm:p-9">
-          <div className="pointer-events-none absolute top-0 right-0 h-32 w-32 rounded-full bg-cyan-500/10 blur-2xl transition-all group-hover:bg-cyan-500/20" />
+          <div className="pointer-events-none absolute top-0 right-0 -m-[80px] h-32 h-72 w-32 w-72 glow-orb [--glow:rgb(0_184_219/0.07)] group-hover:[--glow:rgb(0_184_219/0.14)]" />
 
           <div>
             <div className="mb-5 flex items-center justify-between gap-3">
@@ -84,7 +84,7 @@ export default function PmqcQuantumMonthSection() {
 
         {/* Card 2: PMQC Newsletter */}
         <div className="group relative z-10 flex flex-col justify-between overflow-hidden rounded-3xl pmqc-card p-7 transition-all duration-300 hover:border-blue-500/40 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] sm:p-9">
-          <div className="pointer-events-none absolute top-0 right-0 h-32 w-32 rounded-full bg-blue-500/10 blur-2xl transition-all group-hover:bg-blue-500/20" />
+          <div className="pointer-events-none absolute top-0 right-0 -m-[80px] h-32 h-72 w-32 w-72 glow-orb [--glow:rgb(43_127_255/0.07)] group-hover:[--glow:rgb(43_127_255/0.14)]" />
 
           <div>
             <div className="mb-5 flex items-center justify-between gap-3">
@@ -129,7 +129,7 @@ export default function PmqcQuantumMonthSection() {
         {/* Card 3: PMQC Launch - 12 December (Hidden until approval from PoliMi) */}
         {SHOW_LAUNCH_EVENT && (
           <div className="group relative z-10 flex flex-col justify-between overflow-hidden rounded-3xl pmqc-card p-6 transition-all duration-300 hover:border-indigo-500/40 hover:shadow-[0_0_30px_rgba(99,102,241,0.15)] sm:p-8">
-            <div className="pointer-events-none absolute top-0 right-0 h-32 w-32 rounded-full bg-indigo-500/10 blur-2xl transition-all group-hover:bg-indigo-500/20" />
+            <div className="pointer-events-none absolute top-0 right-0 -m-[80px] h-32 h-72 w-32 w-72 glow-orb [--glow:rgb(97_95_255/0.07)] group-hover:[--glow:rgb(97_95_255/0.14)]" />
 
             <div>
               <div className="mb-5 flex items-center justify-between gap-3">
@@ -155,14 +155,14 @@ export default function PmqcQuantumMonthSection() {
                 12 December 2026
               </span>
               <Button
-              href="https://forms.cloud.microsoft/e/xtNC5w97rK"
-              variant="ghost"
-              size="sm"
-              className="gap-1"
-            >
-              <span>sign up</span>
-              <FaExternalLinkAlt className="text-[9px]" />
-            </Button>
+                href="https://forms.cloud.microsoft/e/xtNC5w97rK"
+                variant="ghost"
+                size="sm"
+                className="gap-1"
+              >
+                <span>sign up</span>
+                <FaExternalLinkAlt className="text-[9px]" />
+              </Button>
             </div>
           </div>
         )}
